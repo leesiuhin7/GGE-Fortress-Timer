@@ -5,7 +5,7 @@ use tracing::warn;
 use crate::{
     client::{IdleClient, Response},
     config::Config,
-    core::{LocationCache, Operation},
+    core::{Grid, LocationCache, Operation},
     map::{Adapter, Explorer, deserialize},
     storage::Storage,
 };
@@ -89,6 +89,10 @@ impl<'a> Manager<'a> {
         let mut update_explorer_items = async move || -> Option<()> {
             loop {
                 let item = explorer_update_receiver.recv().await?;
+
+                let Grid { x, y, kingdom } = item.grid.clone();
+                tracing::debug!("Updating explorer item: {x} {y} {}", u8::from(kingdom));
+
                 let result = self.storage.update_explorer_items(item).await;
                 if result.is_err() {
                     warn!("Database operation failed.");

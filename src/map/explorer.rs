@@ -133,6 +133,9 @@ impl Explorer {
                 return Some(Err(()));
             }
 
+            let Grid { x, y, kingdom } = item.grid.clone();
+            tracing::debug!("Returning next item: {x} {y} {}", u8::from(kingdom));
+
             // Replaces the current item with the new item, not need to mutate ignore_counts as
             // there is nothing to ignore
             // Using unwrap as it is guaranteed to exist by the previous peek
