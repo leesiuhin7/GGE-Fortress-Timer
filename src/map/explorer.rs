@@ -104,10 +104,6 @@ impl Explorer {
     /// This operation is cancellation safe. Cancellation aborts the operation.
     pub(super) async fn get_next(&mut self) -> Option<Result<Grid, ()>> {
         loop {
-            let count = self.grids.len()
-                - usize::try_from(self.ignore_counts.values().sum::<u32>()).unwrap();
-            tracing::debug!("Remaining ExplorerItem: {count}");
-
             let peek = self.grids.peek_mut()?;
             let Reverse(ExplorerItem {
                 explore_time: time,
