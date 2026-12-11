@@ -41,6 +41,7 @@ impl<'a> Manager<'a> {
             .get_explorer_items()
             .await
             .map_err(Error::ExplorerItems)?;
+        tracing::debug!("Got {} ExplorerItem", explorer_items.len());
 
         let (request_sender, request_receiver) = mpsc::channel(1024);
         let (location_update_sender, location_update_receiver) = mpsc::channel(1024);
