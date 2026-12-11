@@ -118,6 +118,9 @@ impl Explorer {
                 continue; // Move to the next item
             }
 
+            let Grid { x, y, kingdom } = grid.clone();
+            tracing::debug!("Sleeping for next item: {x} {y} {}", u8::from(kingdom));
+
             let duration = time
                 .duration_since(SystemTime::now())
                 .unwrap_or(Duration::ZERO);
